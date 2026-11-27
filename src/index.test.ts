@@ -1,7 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest';
 import express, { type Express } from 'express';
 import SuperJSON from 'superjson';
 import request from 'supertest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import superjsonMiddleware from './index';
 
