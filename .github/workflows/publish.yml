@@ -25,6 +25,7 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
+          registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false # no shared cache in the release job
 
       - name: Install dependencies
@@ -42,11 +43,9 @@ jobs:
       - name: Build
         run: pnpm build
 
-      # pnpm authenticates with OIDC when a trusted publisher is configured on npmjs.com and only
-      # falls back to NPM_TOKEN otherwise. Delete the env block once trusted publishing works.
-      # --no-git-checks: a release checks out a detached tag, not the publish branch.
+      # npm (>= 11.5.1) authenticates via OIDC when a trusted publisher is configured on npmjs.com
+      # and falls back to NPM_TOKEN otherwise. Delete the env block once trusted publishing works.
       - name: Publish
-        run: pnpm publish --provenance --access public --no-git-checks
+        run: npm publish --provenance --access public
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          pnpm_config__auth: '{"https://registry.npmjs.org":{"@":{"authToken":"${NPM_TOKEN}"}}}'
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
