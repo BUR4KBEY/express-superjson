@@ -27,7 +27,7 @@ const middleware: RequestHandler = (req, res, next) => {
  * - Error objects
  * - Circular references
  *
- * Important: This middleware must be registered after `express.json()` middleware.
+ * Important: Register this middleware before the routes whose responses it should serialize.
  *
  * @example
  * ```typescript

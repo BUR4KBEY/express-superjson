@@ -16,6 +16,8 @@ Install the package using your preferred package manager. Here's an example usin
 pnpm add superjson express-superjson
 ```
 
+Requires Node.js 18 or newer. `superjson` is ESM-only, so loading this package with `require()` needs a Node.js version that can `require()` ES modules (20.19+ or 22.12+); `import` works on every supported version.
+
 ## 📝 Example Usage
 
 ```ts
@@ -26,7 +28,7 @@ const app = express();
 
 app.use(express.json());
 
-// This middleware must be registered after `express.json()` middleware.
+// Register this middleware before the routes whose responses it should serialize.
 app.use(superjsonMiddleware());
 
 app.get('/', (req, res) => {
@@ -46,7 +48,8 @@ Send a **GET** request to `http://localhost:3000` and you'll receive a **Superjs
   "meta": {
     "values": {
       "date": ["Date"]
-    }
+    },
+    "v": 1
   }
 }
 ```
