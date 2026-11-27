@@ -29,6 +29,20 @@ describe('superjsonMiddleware', () => {
     expect(deserializedData.date.toISOString()).toBe(data.date.toISOString());
   });
 
+  it('should serialize once when registered on both app and router', async () => {
+    const data = { date: new Date('2023-01-01') };
+    const router = express.Router();
+    router.use(superjsonMiddleware());
+    router.get('/test-twice', (req, res) => {
+      res.json(data);
+    });
+    app.use(router);
+
+    const response = await request(app).get('/test-twice').expect(200);
+
+    expect(response.text).toBe(SuperJSON.stringify(data));
+  });
+
   it('should serialize Map objects correctly', async () => {
     const data = { map: new Map([['key', 'value']]) };
 

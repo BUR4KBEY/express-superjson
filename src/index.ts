@@ -2,9 +2,15 @@ import type { RequestHandler } from 'express';
 
 import superjson from 'superjson';
 
+// Responses already wrapped, so mounting the middleware twice (app and router) doesn't serialize twice.
+const wrapped = new WeakSet<object>();
+
 const middleware: RequestHandler = (req, res, next) => {
-  const json = res.json.bind(res);
-  res.json = body => json(superjson.serialize(body));
+  if (!wrapped.has(res)) {
+    wrapped.add(res);
+    const json = res.json.bind(res);
+    res.json = body => json(superjson.serialize(body));
+  }
 
   next();
 };
