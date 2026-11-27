@@ -1,12 +1,9 @@
 {
   "editor.formatOnSave": true,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.defaultFormatter": "biomejs.biome",
   "editor.tabSize": 2,
   "editor.insertSpaces": true,
   "editor.codeActionsOnSave": {
     "source.fixAll": "always"
-  },
-  "eslint.rules.customizations": [
-    { "rule": "perfectionist/*", "severity": "off", "fixable": true }
-  ]
+  }
 }

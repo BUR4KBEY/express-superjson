@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import express, { Express } from 'express';
+import express, { type Express } from 'express';
 import SuperJSON from 'superjson';
 import request from 'supertest';
 
@@ -17,7 +17,7 @@ describe('superjsonMiddleware', () => {
   it('should serialize Date objects correctly', async () => {
     const data = { date: new Date('2023-01-01') };
 
-    app.get('/test-date', (req, res) => {
+    app.get('/test-date', (_req, res) => {
       res.json(data);
     });
 
@@ -33,7 +33,7 @@ describe('superjsonMiddleware', () => {
     const data = { date: new Date('2023-01-01') };
     const router = express.Router();
     router.use(superjsonMiddleware());
-    router.get('/test-twice', (req, res) => {
+    router.get('/test-twice', (_req, res) => {
       res.json(data);
     });
     app.use(router);
@@ -46,7 +46,7 @@ describe('superjsonMiddleware', () => {
   it('should serialize Map objects correctly', async () => {
     const data = { map: new Map([['key', 'value']]) };
 
-    app.get('/test-map', (req, res) => {
+    app.get('/test-map', (_req, res) => {
       res.json(data);
     });
 
@@ -61,7 +61,7 @@ describe('superjsonMiddleware', () => {
   it('should serialize Set objects correctly', async () => {
     const data = { set: new Set(['value1', 'value2']) };
 
-    app.get('/test-set', (req, res) => {
+    app.get('/test-set', (_req, res) => {
       res.json(data);
     });
 
@@ -86,7 +86,7 @@ describe('superjsonMiddleware', () => {
       date: new Date('2023-01-01')
     };
 
-    app.get('/test-nested', (req, res) => {
+    app.get('/test-nested', (_req, res) => {
       res.json(data);
     });
 
@@ -109,7 +109,7 @@ describe('superjsonMiddleware', () => {
       number: 42
     };
 
-    app.get('/test-regular', (req, res) => {
+    app.get('/test-regular', (_req, res) => {
       res.json(data);
     });
 
@@ -131,7 +131,7 @@ describe('superjsonMiddleware', () => {
       nullValue: null
     };
 
-    app.get('/test-null-undefined', (req, res) => {
+    app.get('/test-null-undefined', (_req, res) => {
       res.json(data);
     });
 
@@ -150,7 +150,7 @@ describe('superjsonMiddleware', () => {
       arrayWithBigInt: [1n, 2n]
     };
 
-    app.get('/test-bigint', (req, res) => {
+    app.get('/test-bigint', (_req, res) => {
       res.json(data);
     });
 
@@ -169,7 +169,7 @@ describe('superjsonMiddleware', () => {
       error: new Error('test error')
     };
 
-    app.get('/test-error', (req, res) => {
+    app.get('/test-error', (_req, res) => {
       res.json(data);
     });
 
@@ -189,7 +189,7 @@ describe('superjsonMiddleware', () => {
       regex: /test/gi
     };
 
-    app.get('/test-regexp', (req, res) => {
+    app.get('/test-regexp', (_req, res) => {
       res.json(data);
     });
 
@@ -219,11 +219,11 @@ describe('superjsonMiddleware', () => {
         new Map([['key', 'value']]),
         new Set(['value']),
         [1n, new Error('nested error')],
-        { nested: new RegExp('test', 'i') }
+        { nested: /test/i }
       ] as ComplexArray
     };
 
-    app.get('/test-complex-array', (req, res) => {
+    app.get('/test-complex-array', (_req, res) => {
       res.json(data);
     });
 
@@ -248,7 +248,7 @@ describe('superjsonMiddleware', () => {
     const data: CircularData = { prop: 'value' };
     data.self = data;
 
-    app.get('/test-circular', (req, res) => {
+    app.get('/test-circular', (_req, res) => {
       res.json(data);
     });
 
@@ -295,7 +295,7 @@ describe('superjsonMiddleware', () => {
 
     const data = createDeepObject(50); // Deep nested structure
 
-    app.get('/test-deep-nesting', (req, res) => {
+    app.get('/test-deep-nesting', (_req, res) => {
       res.json(data);
     });
 
@@ -332,7 +332,7 @@ describe('superjsonMiddleware', () => {
       simple: new URL('https://example.com')
     };
 
-    app.get('/test-url', (req, res) => {
+    app.get('/test-url', (_req, res) => {
       res.json(data);
     });
 

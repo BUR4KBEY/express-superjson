@@ -2,9 +2,8 @@
   "recommendations": [
     "usernamehw.errorlens",
     "chamboug.js-auto-backticks",
-    "esbenp.prettier-vscode",
+    "biomejs.biome",
     "yoavbls.pretty-ts-errors",
-    "orta.vscode-twoslash-queries",
-    "dbaeumer.vscode-eslint"
+    "orta.vscode-twoslash-queries"
   ]
 }
