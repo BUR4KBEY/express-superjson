@@ -132,8 +132,8 @@ describe('superjsonMiddleware', () => {
 
   it('should handle BigInt values', async () => {
     const data = {
-      arrayWithBigInt: [BigInt(1), BigInt(2)],
-      bigInt: BigInt(9_007_199_254_740_991)
+      bigInt: 9_007_199_254_740_991n,
+      arrayWithBigInt: [1n, 2n]
     };
 
     app.get('/test-bigint', (req, res) => {
@@ -145,8 +145,8 @@ describe('superjsonMiddleware', () => {
 
     expect(SuperJSON.stringify(data)).toBe(response.text);
     expect(typeof deserializedData.bigInt).toBe('bigint');
-    expect(deserializedData.bigInt).toBe(BigInt(9_007_199_254_740_991));
-    expect(deserializedData.arrayWithBigInt[0]).toBe(BigInt(1));
+    expect(deserializedData.bigInt).toBe(9_007_199_254_740_991n);
+    expect(deserializedData.arrayWithBigInt[0]).toBe(1n);
   });
 
   it('should handle Error objects', async () => {
@@ -204,7 +204,7 @@ describe('superjsonMiddleware', () => {
         new Date('2023-01-01'),
         new Map([['key', 'value']]),
         new Set(['value']),
-        [BigInt(1), new Error('nested error')],
+        [1n, new Error('nested error')],
         { nested: new RegExp('test', 'i') }
       ] as ComplexArray
     };
@@ -259,7 +259,14 @@ describe('superjsonMiddleware', () => {
   });
 
   it('should handle very large nested structures', async () => {
-    const createDeepObject = (depth: number) => {
+    interface DeepObject {
+      map?: Map<string, string>;
+      nested?: DeepObject;
+      set?: Set<string>;
+      date?: Date;
+    }
+
+    const createDeepObject = (depth: number): DeepObject => {
       if (depth === 0) {
         return {
           map: new Map([['key', 'value']]),
@@ -283,14 +290,14 @@ describe('superjsonMiddleware', () => {
 
     expect(SuperJSON.stringify(data)).toBe(response.text);
 
-    let current = deserializedData;
+    let current: DeepObject | undefined = deserializedData;
     for (let i = 0; i < 49; i++) {
-      current = current.nested;
+      current = current?.nested;
       expect(current).toBeDefined();
     }
-    expect(current.nested.date).toBeInstanceOf(Date);
-    expect(current.nested.map).toBeInstanceOf(Map);
-    expect(current.nested.set).toBeInstanceOf(Set);
+    expect(current?.nested?.date).toBeInstanceOf(Date);
+    expect(current?.nested?.map).toBeInstanceOf(Map);
+    expect(current?.nested?.set).toBeInstanceOf(Set);
   });
 
   it('should handle URL objects correctly', async () => {
