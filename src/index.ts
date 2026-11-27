@@ -2,6 +2,13 @@ import type { RequestHandler } from 'express';
 
 import superjson from 'superjson';
 
+const middleware: RequestHandler = (req, res, next) => {
+  const json = res.json.bind(res);
+  res.json = body => json(superjson.serialize(body));
+
+  next();
+};
+
 /**
  * Express middleware that automatically serializes response data using `superjson`.
  * This enables proper handling of JavaScript built-in types that are not supported by standard JSON:
@@ -39,10 +46,5 @@ import superjson from 'superjson';
  * @returns {RequestHandler} Express middleware that enhances `res.json()` with `superjson` serialization
  */
 export default function superjsonMiddleware(): RequestHandler {
-  return (req, res, next) => {
-    const json = res.json.bind(res);
-    res.json = body => json(superjson.serialize(body));
-
-    next();
-  };
+  return middleware;
 }
