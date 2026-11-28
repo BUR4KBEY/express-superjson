@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+### Changed
+
+- Releases publish through npm trusted publishing only; the `NPM_TOKEN` fallback is gone.
+
 ## 2.0.0
 
 ### Fixed
