@@ -23,8 +23,8 @@
   },
   "sideEffects": false,
   "scripts": {
-    "build": "tsup",
-    "build:watch": "tsup --watch",
+    "build": "tsdown",
+    "build:watch": "tsdown --watch",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
     "test:ui": "vitest --ui",
@@ -55,7 +55,7 @@
     "lint-staged": "^17.6.2",
     "superjson": "^2.2.7",
     "supertest": "^7.3.2",
-    "tsup": "^9.0.0",
+    "tsdown": "^0.23.7",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   },
