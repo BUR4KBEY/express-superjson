@@ -55,7 +55,8 @@ jobs:
           node -e "if (typeof require('express-superjson').default !== 'function') throw new Error('CommonJS default export is not a function')"
 
       - name: Upload coverage reports to Codecov
-        if: matrix.node-version == 26
+        # Fork and Dependabot PRs get no CODECOV_TOKEN, so skip the upload there
+        if: matrix.node-version == 26 && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'))
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           fail_ci_if_error: true
