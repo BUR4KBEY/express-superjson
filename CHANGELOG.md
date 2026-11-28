@@ -10,7 +10,7 @@
 ### Changed
 
 - Declares `engines.node` `>=18`. Loading the package with `require()` needs Node.js 20.19+ or 22.12+, because `superjson` is ESM-only.
-- Development now requires Node.js 22.13+ and pnpm 12 (the only supported package manager); tooling upgraded to TypeScript 6, Vitest 5 and tsup 9, and Biome replaces ESLint and Prettier.
+- Development now requires Node.js 22.18+ and pnpm 12 (the only supported package manager); tooling upgraded to TypeScript 7 and Vitest 5, tsdown replaces tsup, and Biome replaces ESLint and Prettier.
 - CI tests Node.js 22, 24 and 26. Releases run `npm publish` through npm trusted publishing (OIDC) with provenance when it is configured, and fall back to the `NPM_TOKEN` secret otherwise.
 
 ## 1.0.0
