@@ -11,5 +11,7 @@ export default defineConfig({
   cjsDefault: false,
   // The source is an ES module, so the CommonJS build runs in strict mode like tsup's did.
   outputOptions: { strict: true },
-  dts: true
+  dts: true,
+  // express is only a type import; keep it external so the .d.ts files import it instead of inlining @types/express.
+  deps: { neverBundle: ['express'] }
 });
